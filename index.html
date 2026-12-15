@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Md Mahabub Hasan Mousum</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --heading: #111827;
+    --muted: #555e6d;
+    --year-muted: #8b95a5;
+    --blue: #1a56db;
+    --blue-soft: #f0f5ff;
+    --blue-border: #c7dcff;
+    --border: #e5e7eb;
+    --row-border: #edf0f4;
+    --chip-bg: #f3f4f6;
+    --chip-border: #e5e7eb;
+    --highlight-bg: #fef08a;
+    --highlight-text: #111827;
+    --max-w: 1020px;
+  }
+
+  body.dark-mode {
+    --bg: #0f172a;
+    --surface: #0f172a;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --year-muted: #64748b;
+    --blue: #60a5fa;
+    --blue-soft: #1e293b;
+    --blue-border: #334155;
+    --border: #1e293b;
+    --row-border: #1e293b;
+    --chip-bg: #1e293b;
+    --chip-border: #334155;
+    --highlight-bg: #854d0e;
+    --highlight-text: #fef9c3;
+  }
+
+  body.grayscale-mode {
+    filter: grayscale(100%);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow: visible;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 15.5px;
+    scroll-behavior: smooth;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  mark.search-hit {
+    background: var(--highlight-bg);
+    color: var(--highlight-text);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* Sticky Top Bar (Full Viewport Width) */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--heading);
+    padding-right: 0.85rem;
+    border-right: 1px solid var(--border);
+    text-decoration: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+
+  .nav-menu a {
+    color: var(--muted);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .nav-menu a:hover {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .header-utils {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--muted);
+  }
+
+  .util-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .util-btn:hover {
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .util-btn.active {
+    color: var(--blue);
+    background: var(--blue-soft);
+    border-color: var(--blue-border);
+  }
+
+  /* Collapsible Search Bar */
+  .search-drawer {
+    display: none;
+    background: var(--blue-soft);
+    border-bottom: 1px solid var(--border);
+    padding: 0.65rem 1.25rem;
+  }
+
+  .search-drawer.open {
+    display: block;
+  }
+
+  .search-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+
+  .search-clear {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .search-status {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Main Page Container (No Inner Scrollbar) */
+  .page-container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 2.25rem;
+    overflow: visible;
+  }
+
+  /* Offset anchor targets so sticky header does not cover section headings */
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Circular Photo Frame */
+  .avatar-wrap {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    padding: 6px;
+    border: 2px solid var(--blue-border);
+    margin: 0 auto 1.35rem;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* Contact List & Icons */
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.72rem;
+    color: var(--muted);
+  }
+
+  .icon-svg {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--blue);
+    fill: currentColor;
+  }
+
+  .hero-bio p {
+    margin: 0 0 1.15rem;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .hero-bio strong {
+    color: var(--heading);
+  }
+
+  /* Full-Width Sections */
+  .content-section {
+    padding-top: 2.25rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .content-section:last-child {
+    border-bottom: none;
+  }
+
+  .sec-title {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--heading);
+    letter-spacing: -0.01em;
+  }
+
+  .sec-title::after {
+    content: "";
+    display: block;
+    width: 34px;
+    height: 3px;
+    background: var(--blue);
+    border-radius: 2px;
+    margin-top: 0.35rem;
+  }
+
+  .sub-heading {
+    margin: 1.35rem 0 0.65rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .news-list li {
+    margin-bottom: 0.65rem;
+    font-size: 0.97rem;
+  }
+
+  .news-date {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .badge-new {
+    display: inline-block;
+    background: var(--blue);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.08rem 0.42rem;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 0.25rem;
+  }
+
+  .pillar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .pillar-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .pillar-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pillar-item strong {
+    color: var(--heading);
+  }
+
+  .callout-box {
+    margin-top: 1.35rem;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    border-radius: 12px;
+    padding: 1.05rem 1.2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .callout-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Publications & Teaching Lists */
+  .pub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pub-item {
+    margin-bottom: 0.85rem;
+    font-size: 0.96rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--blue-border);
+  }
+
+  .pub-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    border-radius: 4px;
+    padding: 0.02rem 0.4rem;
+    margin-right: 0.35rem;
+  }
+
+  /* Two-Column Education & Awards Matching Sample Screenshot */
+  .edu-awards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem;
+    align-items: start;
+  }
+
+  .edu-col-title {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .edu-entry {
+    padding: 0.78rem 0;
+    border-bottom: 1px solid var(--row-border);
+  }
+
+  .edu-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .edu-degree {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .edu-year {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--year-muted);
+    white-space: nowrap;
+  }
+
+  .edu-sub-row {
+    margin-top: 0.18rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .edu-link {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Experience Section Styles */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .exp-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .exp-period {
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 0.9rem;
+  }
+
+  .exp-body {
+    font-size: 0.95rem;
+  }
+
+  /* Resources Section Matching Sample Screenshot */
+  .resource-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .resource-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    color: var(--blue);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .resource-chip:hover {
+    text-decoration: none;
+    border-color: var(--blue-border);
+    background: var(--blue-soft);
+  }
+
+  .resource-chip svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .resource-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .resource-secondary-link {
+    display: inline-block;
+    font-size: 0.95rem;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    width: fit-content;
+  }
+
+  /* Footer Matching Sample Screenshot (Full Viewport Width) */
+  .site-footer {
+    width: 100%;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    color: var(--year-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-copy {
+    justify-self: start;
+  }
+
+  .footer-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .footer-emblem img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .footer-links {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .footer-links a {
+    color: var(--year-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-links a:hover {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .footer-links svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+  }
+
+  @media (max-width: 780px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .brand-name {
+      border-right: none;
+      padding-right: 0;
+    }
+    .avatar-wrap {
+      width: 220px;
+      height: 220px;
+    }
+    .edu-awards-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .exp-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+    .footer-inner {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 0.85rem;
+    }
+    .footer-copy,
+    .footer-links {
+      justify-self: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <img
+        src="https://raw.githubusercontent.com/mousummahabub-cell/mahabub-profile-image/main/logo.png"
+        alt="MHM Logo"
+        style="width: 36px; height: 36px; object-fit: contain; display: block;"
+      />
+      <a class="brand-name" href="#top">Md Mahabub Hasan Mousum</a>
+    </div>
+    <nav class="nav-menu" aria-label="Primary">
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#education-awards">Education</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <div class="header-utils">
+      <button
+        id="darkModeBtn"
+        class="util-btn"
+        type="button"
+        title="Toggle Dark Mode"
+        aria-label="Toggle Dark Mode"
+        aria-pressed="false"
+      >
+        <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.38 5.38 0 0 1-4.4 2.26 5.4 5.4 0 0 1-4.14-9.1A9 9 0 0 0 12 3z"/>
+        </svg>
+      </button>
+      <button
+        id="grayscaleBtn"
+        class="util-btn"
+        type="button"
+        title="Toggle Grayscale Mode"
+        aria-label="Toggle Grayscale Mode"
+        aria-pressed="false"
+      >
+        <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18V4c4.41 0 8 3.59 8 8s-3.59 8-8 8z"/>
+        </svg>
+      </button>
+      <button
+        id="searchToggleBtn"
+        class="util-btn"
+        type="button"
+        title="Search Page"
+        aria-label="Search Page"
+        aria-expanded="false"
+        aria-controls="searchDrawer"
+      >
+        <svg style="width:16px; height:16px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="searchDrawer" class="search-drawer" role="region" aria-label="Search site content">
+    <div class="search-inner">
+      <input
+        id="siteSearchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search research, OpenFOAM, COMSOL, teaching, CV..."
+        aria-label="Search keywords"
+      />
+      <button id="siteSearchClear" class="search-clear" type="button">Clear</button>
+      <span id="siteSearchStatus" class="search-status"></span>
+    </div>
+  </div>
+</header>
+
+<div class="page-container" id="top">
+  <section class="hero">
+    <div>
+      <div class="avatar-wrap">
+        <img
+          src="https://raw.githubusercontent.com/mousummahabub-cell/mahabub-profile-image/main/profile.jpg"
+          alt="Md Mahabub Hasan Mousum"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22250%22 height=%22250%22 viewBox=%220 0 250 250%22><rect width=%22250%22 height=%22250%22 fill=%22%23f0f5ff%22/><text x=%2250%25%22 y=%2253%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-size=%2256%22 font-weight=%22bold%22 fill=%22%231a56db%22>MHM</text></svg>';"
+        />
+      </div>
+      <ul class="contact-list">
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          <a href="#experience">CV</a>
+        </li>
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.8 9L12 4.53 20.2 9 12 13.47 3.8 9zM12 17.5c-2.4 0-4.5-.9-6.1-2.4L3.5 17.5C5.6 19.6 8.6 21 12 21s6.4-1.4 8.5-3.5l-2.4-2.4c-1.6 1.5-3.7 2.4-6.1 2.4z"/></svg>
+          <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=enuIpq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </li>
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <a href="https://orcid.org/0009-0002-6437-8718" target="_blank" rel="noopener noreferrer">ORCID: 0009-0002-6437-8718</a>
+        </li>
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <a href="https://www.linkedin.com/in/mhmousum/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </li>
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:mousum.mahabub@gmail.com">mousum.mahabub@gmail.com</a>
+        </li>
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>+1 (757) 550-5925</span>
+        </li>
+        <li>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>Norfolk, Virginia</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-bio">
+      <p>
+        I am a <strong>Ph.D. Candidate in Mechanical Engineering</strong> at <a href="#education-awards">Old Dominion University</a> in Norfolk, Virginia (expected July 2027; GPA: 3.91/4.00), advised by <a href="https://www.odu.edu/directory/dipankar-ghosh" target="_blank" rel="noopener noreferrer">Dr. Dipankar Ghosh</a>. I serve as a Graduate Research Assistant, Laboratory Instructor (MAE 203), and Graduate Teaching Assistant across core mechanical and materials courses.
+      </p>
+      <p>
+        My research is in <strong>computational multiphysics and particle–fluid dynamics</strong>. I develop and validate models for AC dielectrophoretic assembly of ceramic particles in aqueous media for hierarchical materials under U.S. Army Research Office (ARO) sponsorship—scaling from two-particle benchmarks to over 1,000 interacting particles using COMSOL Multiphysics, C++ OpenFOAM solvers, and OpenFOAM–LIGGGHTS–CFDEM on Linux/SLURM HPC clusters, paired with experimental characterization.
+      </p>
+      <p>
+        My background bridges high-end simulation and ten years of industrial engineering. Prior to ODU, I worked as Senior Engineer at ACI Motors and Engineer at Tata Motors in Dhaka, and completed the Erasmus Mundus EMSHIP joint double-degree Master's in Shipbuilding (University of Liège, Belgium — Distinction) and Applied Mechanics (École Centrale de Nantes, France — High Honours) with research at Cluster Méca and ICAM.
+      </p>
+      <p>
+        I am a member of ASME, APS, SIAM, ASTM International, and NSPE, and I mentor undergraduate, M.S., and high-school shadowing students in computational and experimental materials research.
+      </p>
+    </div>
+  </section>
+
+  <div id="searchableContent">
+    <!-- News Section -->
+    <section class="content-section" id="news">
+      <h2 class="sec-title">News</h2>
+      <ul class="news-list">
+        <li><span class="news-date">2026:</span> Paper accepted for publication in <em>Advances in Applied Mathematics and Mechanics</em> on interactive motions of two dielectrophoretic particles in an AC field. <span class="badge-new">NEW</span></li>
+        <li><span class="news-date">2026:</span> Co-authored journal articles published in <em>Bioengineering &amp; Translational Medicine</em> and <em>Nuclear Engineering and Design</em>.</li>
+        <li><span class="news-date">2026:</span> Two manuscripts under review in <em>Journal of the American Ceramic Society</em> and <em>Results in Surfaces and Interfaces</em>.</li>
+        <li><span class="news-date">2024–2025:</span> Mentored three senior undergraduate researchers, one M.S. student, and a high-school shadowing student in the Laboratory of Advanced Manufacturing of Materials at ODU.</li>
+        <li><span class="news-date">2023:</span> Joined Old Dominion University as a Graduate Research Assistant and Teaching Assistant/Lab Instructor on ARO-sponsored AC-field ceramic assembly research.</li>
+        <li><span class="news-date">2018–2023:</span> Served as Senior Engineer at ACI Motors in Dhaka, expanding authorized service locations from ~25 to 64 and supporting ~80 service dealerships.</li>
+        <li><span class="news-date">2018:</span> Awarded Top 3 Master's Thesis Award (EMSHIP 7th Cohort) for UNDEX numerical analysis of immersed composite and steel cylindrical shells.</li>
+      </ul>
+    </section>
+
+    <!-- Research Section -->
+    <section class="content-section" id="research">
+      <h2 class="sec-title">Research</h2>
+      <p>
+        My research is in <strong>computational multiphysics, dielectrophoresis, and particle–fluid dynamics</strong>. My goal is to build verified numerical models and coupled simulation workflows that guide advanced materials processing and structural design.
+      </p>
+
+      <div class="pillar-list">
+        <div class="pillar-item">
+          <span class="pillar-badge">DEP</span>
+          <div>
+            <strong>AC Dielectrophoretic Particle Assembly:</strong> frequency-dependent multiphysics models of ceramic particles in aqueous media, benchmarked against COMSOL Maxwell Stress Tensor calculations with mesh-convergence verification (ARO-sponsored, ODU).
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-badge">CFD</span>
+          <div>
+            <strong>Custom Solvers &amp; Coupled CFD–DEM:</strong> C++ OpenFOAM solver development for stationary and moving fluids, scaled to &gt;1,000 interacting particles and extended to OpenFOAM–LIGGGHTS–CFDEM on Linux/SLURM HPC clusters.
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-badge">FSI</span>
+          <div>
+            <strong>UNDEX, Impact &amp; Structural Mechanics:</strong> nonlinear LS-DYNA fluid–structure interaction for submerged steel and composite shells, Abaqus low-velocity foam impact with strain-rate calibration, and STAR-CCM+ CFD studies (Cluster Méca &amp; ICAM).
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-badge">EXP</span>
+          <div>
+            <strong>Simulation–Experiment Integration:</strong> connecting numerical predictions with ceramic suspension preparation, rheology, optical microscopy, SEM, X-ray radiography/tomography, image analysis, and mechanical testing.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-box">
+        <span class="callout-icon">OK</span>
+        <div>
+          <strong>Interested in collaborating?</strong> I welcome research collaborations, joint publications, and computational engineering opportunities across academia, national labs, and industry. Email me at <a href="mailto:mousum.mahabub@gmail.com">mousum.mahabub@gmail.com</a> with a note about your work.
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="content-section" id="publications">
+      <h2 class="sec-title">Publications</h2>
+      <p>
+        Full citation profile available on <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=enuIpq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.
+      </p>
+
+      <h3 class="sub-heading">Peer-Reviewed Journal Articles (Published or Accepted)</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-tag">J1</span> <strong>Mousum, M. M. H.</strong>, Song, P., Ghosh, D., and Peng, Y. “Study of the Interactive Motions of Two Dielectrophoretic Particles in the AC Field.” <em>Advances in Applied Mathematics and Mechanics</em>, 2026. <em>(Accepted for publication; in production)</em>
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">J2</span> Sabrina, Q. N. E., Shah, Q. M. Z., Sohela, Q. N. E., <strong>Mousum, M. M. H.</strong>, et al. “Mechanical-Medical Convergence in Heart Failure: Artificial Intelligence, Finite-Element Modeling, and 3D Printing for Diagnosis and Prognosis.” <em>Bioengineering &amp; Translational Medicine</em>, 2026, e70156. DOI: <a href="https://doi.org/10.1002/btm2.70156" target="_blank" rel="noopener noreferrer">10.1002/btm2.70156</a>
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">J3</span> Shah, Q. M. Z., <strong>Mousum, M. M. H.</strong>, Datta, D., Kowser, M. A., Chowdhury, M. A., Mia, M. S., and Dola, S. S. “Integrated Multiphysics Assessment of Grid-to-Rod Fretting Mitigation: Enhancing Nuclear Safety through Improved Fuel Integrity.” <em>Nuclear Engineering and Design</em>, 449 (2026), 114696. DOI: <a href="https://doi.org/10.1016/j.nucengdes.2025.114696" target="_blank" rel="noopener noreferrer">10.1016/j.nucengdes.2025.114696</a>
+        </li>
+      </ul>
+
+      <h3 class="sub-heading">Manuscripts Under Review &amp; In Preparation</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-tag">UR1</span> <strong>Mousum, M. M. H.</strong>, Chithamallu, S., Song, P., Ghosh, D., and Peng, Y. “Integrated Experimental-Numerical Study of Frequency-Dependent Dielectrophoretic Assembly of Barium Titanate Particles under AC Electric Fields.” <em>Journal of the American Ceramic Society</em>, 2026. <em>(Under review)</em>
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">UR2</span> Shah, Q. M. Z., Kowser, M. A., Chowdhury, M. A., <strong>Mousum, M. M. H.</strong>, and Datta, D. “A Geometry-Derived Dimensionless Formulation for Wear-Fatigue Coupling at Polymer-Metal Interfaces.” <em>Results in Surfaces and Interfaces</em>, 2026. <em>(Under review)</em>
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">IP1</span> <strong>Mousum, M. M. H.</strong>, et al. “Hybrid Piezoelectric Synthetic Jet Actuators for Flow-Dynamics Control.” <em>(Manuscript in preparation)</em>
+        </li>
+      </ul>
+
+      <h3 class="sub-heading">Conference Publications &amp; Thesis</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-tag">C1</span> <strong>Mousum, M. M. H.</strong>, Rahman, A. M., Hashmi, N. E., and Khan, M. S. “Review of Computational Homogenization of Materials.” <em>2nd International Conference on Mechanical, Industrial and Materials Engineering (ICMIME 2015)</em>, Rajshahi, Bangladesh, Dec. 11–13, 2015.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">C2</span> <strong>Mousum, M. M. H.</strong>, Rahman, A. M., and Sujon, M. “Review on X-FEM for Fracture Mechanics: Current Developments and Future Prospects.” <em>3rd International Conference on Mechanical Engineering and Renewable Energy (ICMERE 2015)</em>, Chittagong, Bangladesh, Nov. 26–29, 2015.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">C3</span> <strong>Mousum, M. M. H.</strong>, Rahman, A. M., and Islam, M. “A Review on Phase Field Modeling of the Phase Transformation (Austenite-Ferrite) in Low Carbon Steels.” <em>3rd International Conference on Mechanical Engineering and Renewable Energy (ICMERE 2015)</em>, Chittagong, Bangladesh, Nov. 26–29, 2015.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">C4</span> Nabi, M. N., and <strong>Mousum, M. M. H.</strong> “Influence of Hydrogen on Engine Emissions—A Review.” <em>2nd International Conference on Mechanical, Industrial and Energy Engineering (ICMIEE 2012)</em>, Khulna, Bangladesh, Dec. 26–27, 2012.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">C5</span> Nabi, M. N., and <strong>Mousum, M. M. H.</strong> “Basic Parameters Related to Diesel Combustion and Exhaust Emissions.” <em>52nd Institution of Engineers Bangladesh National Convention</em>, Dhaka, Bangladesh, 2011.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">T1</span> <strong>Mousum, M. M. H.</strong> “Numerical Analysis of an Immersed Composite and Steel Cylindrical Shell Structure Submitted to Underwater Explosion (UNDEX).” Master’s Thesis, University of Liège, Belgium, 2018. <em>(Awarded Top 3 Master’s Thesis, EMSHIP 7th Cohort)</em>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Teaching Section -->
+    <section class="content-section" id="teaching">
+      <h2 class="sec-title">Teaching</h2>
+      <p>
+        I connect governing equations and computational models with physical intuition, hands-on experimentation, and real-world engineering trade-offs, complemented by ODU’s <em>GRAD 700: Professional Development</em> faculty-preparation training.
+      </p>
+
+      <h3 class="sub-heading">Teaching &amp; Laboratory Appointments (Old Dominion University, 2023–Present)</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-tag">LAB</span> <strong>Laboratory Instructor — MAE 203, Materials Science Laboratory:</strong> Led undergraduate laboratory sections in specimen preparation, microstructural characterization, mechanical testing (tensile, hardness, Charpy impact), data interpretation, and technical report writing.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">TA</span> <strong>Graduate Teaching Assistant — Mechanical Engineering:</strong> Supported problem-solving recitations, Canvas LMS workflows, digital feedback, and computational debugging across <strong>MAE 311</strong> (Thermodynamics I), <strong>MAE 303</strong> (Mechanics of Fluids), <strong>MAE 220 &amp; 225</strong> (Dynamics &amp; Solid Mechanics / Deformable Bodies), <strong>MAE 340</strong> (Computational Methods), and <strong>MAE 201 &amp; 422</strong> (Materials Science &amp; Modern Engineering Materials).
+        </li>
+      </ul>
+
+      <h3 class="sub-heading">Pedagogy, AI Verification &amp; Student Mentorship</h3>
+      <ul class="pub-list">
+        <li class="pub-item">
+          <span class="pub-tag">AI</span> <strong>“Disclose, Verify, and Defend” Workflow:</strong> Trained students in MATLAB, Python, CAD, and CAE assignments to log AI assistance, verify outputs against analytical benchmarks, dimensional checks, mesh-convergence studies, or conservation laws, and explain physical trends in live walkthroughs.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">MENTOR</span> <strong>Research Mentorship:</strong> Mentored three senior undergraduate researchers, one M.S. student, and a high-school shadowing student (2024–2025) in ODU’s Laboratory of Advanced Manufacturing of Materials using scaffolded benchmark validation and weekly check-ins.
+        </li>
+        <li class="pub-item">
+          <span class="pub-tag">COURSES</span> <strong>Courses Prepared to Teach:</strong> Solid Mechanics &amp; Mechanics of Materials, Materials Science &amp; Engineering Laboratory, Thermodynamics, Fluid Mechanics, Heat and Mass Transfer, Computational Methods, Finite Element Analysis (FEA), Mechanical &amp; Parametric CAD/CAE Design, Multiphysics &amp; CFD/FSI, Process–Structure–Property Modeling of Architected/Composite Materials, and Senior Capstone Design.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education & Awards Section -->
+    <section class="content-section" id="education-awards">
+      <h2 class="sec-title">Education &amp; Awards</h2>
+      <div class="edu-awards-grid">
+        <div class="edu-col">
+          <h3 class="edu-col-title">Education</h3>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">Ph.D., Mechanical Engineering</strong>
+              <span class="edu-year">2027</span>
+            </div>
+            <div class="edu-sub-row">
+              <a class="edu-link" href="https://www.odu.edu/" target="_blank" rel="noopener noreferrer">Old Dominion University</a>, Norfolk, VA
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">M.Sc., Shipbuilding &amp; M.Eng., Applied Mechanics</strong>
+              <span class="edu-year">2018</span>
+            </div>
+            <div class="edu-sub-row">
+              <a class="edu-link" href="https://www.uliege.be/" target="_blank" rel="noopener noreferrer">University of Liège</a> &amp; <a class="edu-link" href="https://www.ec-nantes.fr/" target="_blank" rel="noopener noreferrer">École Centrale de Nantes</a> (<a class="edu-link" href="https://emship.eu/" target="_blank" rel="noopener noreferrer">EMSHIP</a>)
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">B.S., Mechanical Engineering</strong>
+              <span class="edu-year">2011</span>
+            </div>
+            <div class="edu-sub-row">
+              <a class="edu-link" href="https://www.ruet.ac.bd/" target="_blank" rel="noopener noreferrer">Rajshahi University of Engineering &amp; Technology</a>, Bangladesh
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-col">
+          <h3 class="edu-col-title">Awards &amp; Honors</h3>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">Graduate Research Assistantship</strong>
+              <span class="edu-year">2023–2027</span>
+            </div>
+            <div class="edu-sub-row">
+              Old Dominion University
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">Top 3 Master’s Thesis Award</strong>
+              <span class="edu-year">2018</span>
+            </div>
+            <div class="edu-sub-row">
+              EMSHIP 7th Cohort
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">Erasmus Mundus Scholarship</strong>
+              <span class="edu-year">2016–2018</span>
+            </div>
+            <div class="edu-sub-row">
+              European Union Joint Master’s Program
+            </div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-top-row">
+              <strong class="edu-degree">University Merit Scholarship</strong>
+              <span class="edu-year">2007–2011</span>
+            </div>
+            <div class="edu-sub-row">
+              Rajshahi University of Engineering &amp; Technology
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="content-section" id="experience">
+      <h2 class="sec-title">Experience</h2>
+      <div class="exp-list">
+        <div class="exp-row">
+          <div class="exp-period">2023–Present</div>
+          <div class="exp-body">
+            <strong>Graduate Research Assistant</strong> — <em>Laboratory of Advanced Manufacturing of Materials, Old Dominion University</em> (Norfolk, VA; Advisor: Dr. Dipankar Ghosh). Leads multiphysics modeling and experimental integration for ARO-sponsored AC-field ceramic particle assembly (&gt;1,000 particles), benchmarking against COMSOL Maxwell Stress Tensor calculations, developing C++ OpenFOAM and OpenFOAM–LIGGGHTS–CFDEM workflows on Linux/SLURM HPC clusters, and mentoring undergraduate, M.S., and high-school researchers.
+          </div>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-period">2018–2023</div>
+          <div class="exp-body">
+            <strong>Senior Engineer</strong> — <em>ACI Motors</em> (Dhaka, Bangladesh). Led reliability engineering, root-cause diagnostics, technical training, and service-network expansion from ~25 to 64 authorized locations across ~80 service dealerships, contributing to ~60% faster reporting, ~95% parts availability, and ~20% inventory reduction.
+          </div>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-period">2017–2018</div>
+          <div class="exp-body">
+            <strong>Research &amp; Design Assistant</strong> — <em>Cluster Méca &amp; ICAM</em> (Nantes, France; Advisor: Prof. Hervé Le Sourne). Built nonlinear LS-DYNA fluid–structure interaction models for submerged composite and steel shells under UNDEX loading, Abaqus strain-rate-calibrated foam impact simulations, composite laminate evaluations, and STAR-CCM+ turbulence/mesh studies.
+          </div>
+        </div>
+
+        <div class="exp-row">
+          <div class="exp-period">2011–2016</div>
+          <div class="exp-body">
+            <strong>Engineer</strong> — <em>Tata Motors</em> (Dhaka, Bangladesh). Supported commercial-vehicle manufacturing planning, lean-manufacturing process and workstation-layout improvements, quality coordination, and cross-functional operations across ~30 personnel.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="content-section" id="resources">
+      <h2 class="sec-title">Resources</h2>
+      <div class="resource-chips">
+        <a class="resource-chip" href="https://mousum.wixsite.com/mhmousum/copy-of-visual-art-gallary" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          <span>EMSHIP Journey</span>
+        </a>
+        <a class="resource-chip" href="https://lheea.ec-nantes.fr/test-facilities/ocean-tanks/hydrodynamic-and-ocean-engineering-tank" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.93 9h-3.17a15.7 15.7 0 0 0-1.32-5.43A8.03 8.03 0 0 1 18.93 11zM12 4.04A13.7 13.7 0 0 1 13.72 11h-3.44A13.7 13.7 0 0 1 12 4.04zM5.07 13h3.17a15.7 15.7 0 0 0 1.32 5.43A8.03 8.03 0 0 1 5.07 13zm3.17-2H5.07a8.03 8.03 0 0 1 4.49-5.43A15.7 15.7 0 0 0 8.24 11zM12 19.96A13.7 13.7 0 0 1 10.28 13h3.44A13.7 13.7 0 0 1 12 19.96zm2.44-1.53A15.7 15.7 0 0 0 15.76 13h3.17a8.03 8.03 0 0 1-4.49 5.43z"/></svg>
+          <span>LHEEN (Hydrodynamic and Ocean Engineering Tank)</span>
+        </a>
+        <a class="resource-chip" href="https://emship.eu/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.5c-2.4 0-4.5-.9-6.1-2.4L3.5 17.5C5.6 19.6 8.6 21 12 21s6.4-1.4 8.5-3.5l-2.4-2.4c-1.6 1.5-3.7 2.4-6.1 2.4z"/></svg>
+          <span>EMSHIP</span>
+        </a>
+      </div>
+      <div class="resource-links-list">
+        <a class="resource-secondary-link" href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=enuIpq4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar Profile</a>
+        <a class="resource-secondary-link" href="mailto:mousum.mahabub@gmail.com">Request Full CV &amp; References</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-copy">
+      &copy; Md Mahabub Hasan Mousum &middot; Old Dominion University
+    </div>
+
+    <a class="footer-emblem" href="#top" aria-label="Back to top">
+      <img
+        src="https://raw.githubusercontent.com/mousummahabub-cell/mahabub-profile-image/main/logo.png"
+        alt="MHM Emblem"
+      />
+    </a>
+
+    <div class="footer-links" aria-label="Footer social and academic links">
+      <a href="mailto:mousum.mahabub@gmail.com" title="Email" aria-label="Email">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+      <a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=en&amp;user=enuIpq4AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.8 9L12 4.53 20.2 9 12 13.47 3.8 9zM12 17.5c-2.4 0-4.5-.9-6.1-2.4L3.5 17.5C5.6 19.6 8.6 21 12 21s6.4-1.4 8.5-3.5l-2.4-2.4c-1.6 1.5-3.7 2.4-6.1 2.4z"/></svg>
+      </a>
+      <a href="https://orcid.org/0009-0002-6437-8718" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/mhmousum/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const darkBtn = document.getElementById("darkModeBtn");
+    const grayBtn = document.getElementById("grayscaleBtn");
+    const searchBtn = document.getElementById("searchToggleBtn");
+    const searchDrawer = document.getElementById("searchDrawer");
+    const searchInput = document.getElementById("siteSearchInput");
+    const searchClear = document.getElementById("siteSearchClear");
+    const searchStatus = document.getElementById("siteSearchStatus");
+    const searchableRoot = document.getElementById("searchableContent");
+
+    darkBtn.addEventListener("click", function () {
+      const isDark = document.body.classList.toggle("dark-mode");
+      darkBtn.classList.toggle("active", isDark);
+      darkBtn.setAttribute("aria-pressed", String(isDark));
+    });
+
+    grayBtn.addEventListener("click", function () {
+      const isGray = document.body.classList.toggle("grayscale-mode");
+      grayBtn.classList.toggle("active", isGray);
+      grayBtn.setAttribute("aria-pressed", String(isGray));
+    });
+
+    searchBtn.addEventListener("click", function () {
+      const isOpen = searchDrawer.classList.toggle("open");
+      searchBtn.classList.toggle("active", isOpen);
+      searchBtn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        searchInput.focus();
+      }
+    });
+
+    function clearHighlights() {
+      if (!searchableRoot) return;
+      searchableRoot.querySelectorAll("mark.search-hit").forEach(function (mark) {
+        const parent = mark.parentNode;
+        parent.replaceChild(document.createTextNode(mark.textContent), mark);
+        parent.normalize();
+      });
+    }
+
+    function runSearch() {
+      clearHighlights();
+      const term = searchInput.value.trim();
+      if (!term || !searchableRoot) {
+        searchStatus.textContent = "";
+        return;
+      }
+
+      const lowerTerm = term.toLowerCase();
+      let count = 0;
+
+      const walker = document.createTreeWalker(searchableRoot, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest("mark.search-hit, script, style")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const textNodes = [];
+      while (walker.nextNode()) {
+        textNodes.push(walker.currentNode);
+      }
+
+      textNodes.forEach(function (node) {
+        const text = node.nodeValue;
+        const lowerText = text.toLowerCase();
+        let idx = lowerText.indexOf(lowerTerm);
+        if (idx === -1) return;
+
+        const frag = document.createDocumentFragment();
+        let lastIndex = 0;
+
+        while (idx !== -1) {
+          if (idx > lastIndex) {
+            frag.appendChild(document.createTextNode(text.slice(lastIndex, idx)));
+          }
+          const mark = document.createElement("mark");
+          mark.className = "search-hit";
+          mark.textContent = text.slice(idx, idx + term.length);
+          frag.appendChild(mark);
+          count += 1;
+          lastIndex = idx + term.length;
+          idx = lowerText.indexOf(lowerTerm, lastIndex);
+        }
+
+        if (lastIndex < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+        }
+
+        node.parentNode.replaceChild(frag, node);
+      });
+
+      searchStatus.textContent = count === 0 ? "No matches found" : `${count} match${count === 1 ? "" : "es"}`;
+    }
+
+    searchInput.addEventListener("input", runSearch);
+
+    searchClear.addEventListener("click", function () {
+      searchInput.value = "";
+      clearHighlights();
+      searchStatus.textContent = "";
+      searchInput.focus();
+    });
+  })();
+</script>
+
+</body>
+</html>
